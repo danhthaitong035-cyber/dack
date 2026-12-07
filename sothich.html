@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sở thích cá nhân - Tống Danh Thái</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="kiemTraTruyCapThai()">
+    <header class="tdt-topbar">
+    <div class="tdt-topbar-inner">
+        <div class="tdt-logo">
+
+            <span>SỞ THÍCH</span>
+        </div>
+        <nav class="tdt-nav">
+            <a href="index.html" class="">Bản thân</a>
+            <a href="kiniem.html" class="">THPT Mạc Đĩnh Chi</a>
+            <a href="sothich.html" class="active">Sở thích</a>
+            <a href="thethao.html" class="">Thể thao</a>
+            <a href="muctieu.html" class="">Kỹ năng & Mục tiêu</a>
+            <button class="tdt-btn-exit" onclick="dangXuatThai()">Đăng xuất</button>
+        </nav>
+    </div>
+</header>
+    <main class="tdt-container">
+        <div class="tdt-page-header">
+            <div>
+                <h1>Sở Thích & Đam Mê Của Thái</h1>
+                <p>Những niềm vui đời thường giúp mình tái tạo năng lượng và mở rộng góc nhìn sáng tạo</p>
+            </div>
+            <span class="tdt-pill-teal">Khám phá & Sáng tạo</span>
+        </div>
+
+       
+        <div class="tdt-filter-bar">
+            <button class="tdt-filter-btn active" onclick="locSoThich(event, 'all')">Tất cả sở thích (6)</button>
+            <button class="tdt-filter-btn" onclick="locSoThich(event, 'tech')">Công nghệ & Sáng tạo</button>
+            <button class="tdt-filter-btn" onclick="locSoThich(event, 'life')">Đời sống & Giải trí</button>
+        </div>
+
+        <div class="tdt-grid-3" id="danh-sach-so-thich">
+            <article class="tdt-item-card" data-group="tech">
+                <div class="tdt-item-top">
+                    <span class="tdt-item-emoji">🖥️</span>
+                    <span class="tdt-item-cat">Công nghệ</span>
+                </div>
+                <h4>Tìm hiểu phần cứng & Build PC</h4>
+                <p>Đam mê nghiên cứu cấu hình máy tính, tối ưu hiệu năng hệ thống và vệ sinh, lắp ráp linh kiện PC.</p>
+            </article>
+
+            <article class="tdt-item-card" data-group="life">
+                <div class="tdt-item-top">
+                    <span class="tdt-item-emoji">📸</span>
+                    <span class="tdt-item-cat">Đời sống</span>
+                </div>
+                <h4>Chụp ảnh góc phố Hải Phòng</h4>
+                <p>Dạo quanh các con phố, bến cảng và cầu Hoàng Văn Thụ vào chiều muộn để lưu giữ những khung hình đẹp.</p>
+            </article>
+
+            <article class="tdt-item-card" data-group="life">
+                <div class="tdt-item-top">
+                    <span class="tdt-item-emoji">📚</span>
+                    <span class="tdt-item-cat">Giải trí</span>
+                </div>
+                <h4> Xem tiktok & nghe nhạc</h4>
+                <p>Yêu thích việc xem video ngắn và nghe nhạc trong thời gian rảnh.</p>
+            </article>
+
+            <article class="tdt-item-card" data-group="tech">
+                <div class="tdt-item-top">
+                    <span class="tdt-item-emoji">🎨</span>
+                    <span class="tdt-item-cat">Sáng tạo</span>
+                </div>
+                <h4></h4>
+                <p>Thử nghiệm các bảng màu hiện đại trên Figma và chuyển đổi thành trang web HTML/CSS hoàn chỉnh.</p>
+            </article>
+
+            <article class="tdt-item-card" data-group="life">
+                <div class="tdt-item-top">
+                    <span class="tdt-item-emoji">🍜</span>
+                    <span class="tdt-item-cat">Đời sống</span>
+                </div>
+                <h4>Khám phá ẩm thực đất Cảng</h4>
+                <p>Cùng nhóm bạn thân thưởng thức bánh đa cua, nem cua bể, bánh mì cay vào những dịp cuối tuần.</p>
+            </article>
+        </div>
+    </main>
+    <script src="dangnhap.js"></script>
+    <script>
+        function locSoThich(evt, nhom) {
+            document.querySelectorAll('.tdt-filter-btn').forEach(btn => btn.classList.remove('active'));
+            evt.currentTarget.classList.add('active');
+            document.querySelectorAll('#danh-sach-so-thich .tdt-item-card').forEach(card => {
+                if (nhom === 'all' || card.getAttribute('data-group') === nhom) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

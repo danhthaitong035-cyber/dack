@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập - Tống Danh Thái</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="tdt-login-page">
+        <div class="tdt-login-card">
+            <span class="tdt-login-badge">KHOA CNTT • ĐẠI HỌC HẢI PHÒNG</span>
+            <h1>Đăng nhập </h1>
+            <div id="tdt-error" class="tdt-err-msg"></div>
+            <form onsubmit="xuLyDangNhapThai(event)">
+                <div class="tdt-field">
+                    <label for="tdt-user">Tên đăng nhập</label>
+                    <input type="text" id="tdt-user" value="" required>
+                </div>
+                <div class="tdt-field">
+                    <label for="tdt-pass">Mật khẩu</label>
+                    <input type="password" id="tdt-pass" value="" required>
+                </div>
+                <button type="submit" class="tdt-btn-login">Truy cập trang cá nhân</button>
+            </form>
+        </div>
+    </div>
+    <script src="dangnhap.js"></script>
+</body>
+</html>
