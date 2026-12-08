@@ -1,4 +1,3 @@
-// Quan ly dang nhap website ca nhan - Tong Danh Thai (233148201149)
 const TAI_KHOAN_THAI = "thai";
 const MAT_KHAU_THAI = "12345";
 const KHOA_PHIEN_THAI = "tdt_indigo_session_2026";
